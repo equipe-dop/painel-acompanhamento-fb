@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Acompanhamento Francisco Beltrão</title>
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);
+      padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+/* Layout: navegação em pílulas no topo, uma tela por vez. Cada tela responde
+   o que acompanhar, o que fazer e o que corrigir, nessa ordem. */
+:root{
+  --rosa-claro:#E6EFFA; --rosa-pastel:#9CC3EC; --rosa-medio:#1565C0; --rosa-escuro:#0B2A5B;
+  --bg:#F6F9FD; --card:#FFFFFF; --tinta:#15233A; --suave:#64748B; --linha:#DCE6F1;
+  --verde:#15803D; --verde-bg:#E7F6EC; --ambar:#B45309; --ambar-bg:#FDF2E3;
+  --vermelho:#BE123C; --vermelho-bg:#FDE8EE;
+  --display:'Plus Jakarta Sans',system-ui,sans-serif; --texto:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;font-family:var(--texto);color:var(--tinta);font-size:15px;line-height:1.5;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 48px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.topo{background:linear-gradient(135deg,var(--rosa-escuro),var(--rosa-medio));color:#fff;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:20px}
+.topo .wrap{padding-block:0}
+.marca{font-size:11px;letter-spacing:.2em;font-weight:700;color:#FBCFE8}
+.topo h1{font-size:26px;font-weight:800;margin:6px 0 2px}
+.topo p{margin:0;font-size:14px;color:#FBCFE8}
+.topo .linhaTopo{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.selMes{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;
+  border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;max-width:260px}
+.selMes option{color:#3B1F2F}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+nav button{background:var(--card);border:1px solid var(--linha);color:var(--suave);
+  border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
+nav button:hover{border-color:var(--rosa-pastel);color:var(--rosa-escuro)}
+nav button[aria-current="true"]{background:var(--rosa-medio);border-color:var(--rosa-medio);color:#fff}
+:focus-visible{outline:3px solid var(--rosa-medio);outline-offset:2px;border-radius:8px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:20px;
+  min-width:0}
+.card h2{font-size:19px;font-weight:700}
+.card h3{font-size:16px;font-weight:700}
+.secao{margin-top:22px}
+.secao>h2{font-size:20px;font-weight:800;margin-bottom:4px}
+.secao>p.sub{margin:0 0 12px;color:var(--suave);font-size:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi .rot{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--suave);
+  text-transform:uppercase}
+.kpi .val{font-family:var(--display);font-size:30px;font-weight:800;line-height:1.1;margin-top:4px;
+  font-variant-numeric:tabular-nums}
+.kpi .ctx{font-size:13px;color:var(--suave);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;
+  font-size:12px;font-weight:700}
+.p-verde{background:var(--verde-bg);color:var(--verde)}
+.p-ambar{background:var(--ambar-bg);color:var(--ambar)}
+.p-vermelho{background:var(--vermelho-bg);color:var(--vermelho)}
+.p-rosa{background:var(--rosa-claro);color:var(--rosa-escuro)}
+.barra{height:10px;border-radius:999px;background:var(--rosa-claro);overflow:hidden;margin-top:10px}
+.barra i{display:block;height:100%;border-radius:999px;background:var(--rosa-medio)}
+.fun{display:grid;gap:4px;margin-top:10px}
+.fet{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center}
+.fet .nm{font-size:12px;font-weight:700;color:var(--suave);text-transform:uppercase;
+  letter-spacing:.06em}
+.fet .bar{height:30px;border-radius:9px;background:var(--rosa-claro);overflow:hidden;min-width:0}
+.fet .bar i{display:block;height:100%;border-radius:9px}
+.fet .vl{font-family:var(--display);font-size:17px;font-weight:800;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.fseta{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;
+  font-size:12.5px;color:var(--rosa-escuro);font-weight:700;padding:1px 0}
+.fseta span:first-child{text-align:right}
+@media (max-width:560px){
+  .fet,.fseta{grid-template-columns:106px 1fr auto}
+  .fseta{grid-template-columns:106px 1fr}
+  .fet .nm{font-size:10.5px}.fet .vl{font-size:14px}
+}
+.barra.ok i{background:var(--verde)} .barra.at i{background:var(--ambar)}
+.barra.cr i{background:var(--vermelho)}
+label{display:block;font-size:12px;font-weight:700;color:var(--suave);margin-bottom:5px;
+  letter-spacing:.04em;text-transform:uppercase}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;
+  border:1px solid var(--linha);border-radius:12px;padding:10px 12px;background:#fff;
+  font-size:15px}
+textarea{min-height:68px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--rosa-pastel)}
+.campo{min-width:0}
+.btn{background:var(--rosa-medio);color:#fff;border:0;border-radius:999px;padding:11px 20px;
+  font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--rosa-escuro)}
+.btn.sec{background:var(--rosa-claro);color:var(--rosa-escuro)}
+.btn.sec:hover{background:var(--rosa-pastel)}
+.btn.mini{padding:7px 14px;font-size:13px}
+.aviso{background:var(--rosa-claro);border-radius:16px;padding:14px 16px;font-size:14px;
+  color:var(--rosa-escuro);font-weight:600}
+.diag{border-left:6px solid var(--rosa-medio);background:var(--card);border-radius:16px;
+  padding:16px 18px;margin-bottom:10px}
+.diag.ok{border-left-color:var(--verde)} .diag.at{border-left-color:var(--ambar)}
+.diag.cr{border-left-color:var(--vermelho)}
+.diag h4{font-size:15px;margin-bottom:4px}
+.diag p{margin:0;font-size:14px;color:var(--suave)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);
+  padding:8px 10px;border-bottom:2px solid var(--linha);font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.rolagem{overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal .hd{font-size:11px;font-weight:700;color:var(--suave);text-align:center;padding:4px 0;
+  letter-spacing:.08em}
+.dia{border:1px solid var(--linha);border-radius:14px;padding:8px;min-height:92px;background:#fff;
+  font-size:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px}
+.dia:hover{border-color:var(--rosa-medio)}
+.dia.off{background:#F1F5FA;color:#A9B8CA;cursor:default;border-style:dashed}
+.dia.hoje{border:2px solid var(--rosa-medio)}
+.dia .n{font-weight:800;font-family:var(--display);font-size:15px}
+.dia .mini{font-size:11px;color:var(--suave);font-variant-numeric:tabular-nums}
+.dia .tag{font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;align-self:flex-start}
+.chk{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--linha);
+  cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:20px;height:20px;accent-color:var(--rosa-medio);margin:0;flex:0 0 20px}
+.chk span{font-size:15px;font-weight:500;text-transform:none;letter-spacing:0;
+  color:var(--tinta)}
+.chk.feito span{color:var(--suave);text-decoration:line-through}
+.sem{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--rosa-escuro);
+  text-transform:uppercase}
+.linhaBtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vazio{color:var(--suave);font-size:14px;padding:14px 0}
+.atraso{color:var(--vermelho);font-weight:700}
+.rodape{margin-top:30px;color:var(--suave);font-size:12px;text-align:center}
+.nota{font-size:12px;color:var(--suave);margin-top:8px}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--suave);margin-top:10px}
+.legenda i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px}
+@media (max-width:560px){
+  .topo h1{font-size:22px}
+  .cal{gap:4px}.dia{min-height:76px;padding:6px}
+  .kpi .val{font-size:26px}
+}
+</style>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="linhaTopo">
+      <div>
+        <div class="marca">GRUPO DOP · ASSESSORIA DE PERFORMANCE</div>
+        <h1>Acompanhamento Francisco Beltrão</h1>
+        <p id="subTopo">Painel de comando da unidade</p>
+      </div>
+      <select class="selMes" id="selMes" aria-label="Mês de trabalho"></select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav id="nav" aria-label="Telas do painel"></nav>
+  <main id="tela"></main>
+  <p class="rodape" id="rodape">Carregando…</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- constantes ---------------- */
+var TELAS=[
+  ['visao','Visão geral'],['dia','Lançar o dia'],['check','Checklist'],['cal','Calendário'],
+  ['acoes','Plano de ação'],['qual','Qualitativos'],['coord','Coordenador'],
+  ['evol','Evolução'],['sup','Supervisão'],['hist','Histórico'],['metas','Metas']
+];
+var SEMANAS=[
+  ['SEMANA 1 · ORGANIZAÇÃO E DIAGNÓSTICO','Conferir agenda, base de pacientes e orçamentos em aberto. Entender onde está a perda.'],
+  ['SEMANA 2 · CAPTAÇÃO E MOVIMENTAÇÃO','Trazer gente para a cadeira e para o consultório: base inativa, confirmação ativa, lista de espera.'],
+  ['SEMANA 3 · CONVERSÃO E RECUPERAÇÃO','Fechar o que está parado: follow-up de orçamento, retorno de faltosos, simulação de parcela na mesa.'],
+  ['SEMANA 4 · INTENSIFICAÇÃO E FECHAMENTO','Puxar o resultado do mês: agenda cheia, cobrança diária de meta, nada deixado para o dia 31.']
+];
+var CHECK=[
+  'Reunião rápida com a equipe','Alinhamento das metas diárias','Conferência da agenda',
+  'Confirmação dos pacientes','Recuperação de faltosos','Resgate de orçamentos em aberto',
+  'Captação de novos pacientes','Acompanhamento das conversões','Feedback individual',
+  'Fechamento dos resultados do dia'
+];
+var QUAL=['Organização da unidade','Qualidade do atendimento','Postura comercial',
+  'Proatividade da equipe','Cumprimento das rotinas','Comunicação interna',
+  'Liderança da coordenação','Engajamento da equipe'];
+var CRIT=['Conhece as metas?','Distribui objetivos para a equipe?','Acompanha os resultados?',
+  'Identifica os problemas?','Propõe soluções?','Executa ações sem depender de cobrança constante?',
+  'Consegue mobilizar a equipe?','Apresenta evolução nos indicadores?'];
+var STATUS=['Pendente','Em andamento','Concluída','Não executada'];
+var DOW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+var MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'];
+/* Resultados de 2026 de Francisco Beltrão, do Acompanhamento Mensal do Grupo DOP. */
+var HIST=[
+  {area:'Medicina',ind:'Atendimentos',fmt:'n',cor:'#0B2A5B',
+   serie:[542,634,548,635,580,464,608,628,610,608,644],
+   nota:'Pessoas atendidas no consultório médico, no mês inteiro.'},
+  {area:'Medicina',ind:'Exames e procedimentos',fmt:'r',cor:'#1565C0',
+   serie:[29099.98,31573.2,32370.36,24549.1,15452.5,16750,14126,22467,16850,20576,19150.35],
+   nota:'Faturamento de exames e procedimentos, o item de maior margem da medicina.'},
+  {area:'Odontologia',ind:'Novos pacientes',fmt:'n',cor:'#0B2A5B',
+   serie:[58,93,105,70,101,61,127,129,94,126,77],
+   nota:'Cadastros novos no mês. É o indicador que alimenta todos os outros da odontologia.'},
+  {area:'Odontologia',ind:'Efetivação total',fmt:'r',cor:'#1565C0',
+   serie:[17187.34,24599.58,77190.61,49932.27,38466.65,37629,102942.59,79028.06,130108.73,65402,87946],
+   nota:'Valor de tratamento fechado no mês.'}
+];
+
+/* ---------------- estado ---------------- */
+var mes=hojeISO().slice(0,7);
+var tela='visao';
+var db=null, downloads=null, podeEscrever=true, pronto=false, API=null;
+var S={cfg:{}, dias:{}, chk:{}, acoes:{}, qual:{}, aval:{}};
+var subs=[];
+
+function hojeISO(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function p2(n){return (n<10?'0':'')+n;}
+function num(v){v=parseFloat(v);return isFinite(v)?v:0;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function brl(v){return 'R$ '+(Math.round(num(v))).toLocaleString('pt-BR');}
+function inte(v){return Math.round(num(v)).toLocaleString('pt-BR');}
+function pct(v){return (isFinite(v)?v:0).toFixed(1).replace('.',',')+'%';}
+
+/* ---------------- persistência ---------------- */
+var LS='appdiego.v1';
+function lsLer(){try{var r=localStorage.getItem(LS);return r?JSON.parse(r):null;}catch(e){return null;}}
+function lsGravar(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+
+function cfgPadrao(m){
+  return {mes:m,unidade:'Francisco Beltrão',diasUteis:uteisPadrao(m).length,folgas:[],
+    metas:{medC:0,medV:0,odoC:0,odoV:0,novMed:0,novOdo:0}};
+}
+function cfg(){ if(!S.cfg[mes]) S.cfg[mes]=cfgPadrao(mes); return S.cfg[mes]; }
+
+function gravar(col,id,obj){
+  var o=JSON.parse(JSON.stringify(obj));
+  if(API){ API.salvar(col,id,o); }
+  else if(db&&podeEscrever){ db.doc(col+'/'+id).set(o).catch(erroEscrita); }
+  lsGravar();
+}
+function remover(col,id){
+  if(API){ API.apagar(col,id); }
+  else if(db&&podeEscrever){ db.collection(col).doc(id).delete().catch(erroEscrita); }
+  lsGravar();
+}
+function salvarCfg(){ gravar('cfg',mes,cfg()); }
+function salvarDia(d){ S.dias[d.data]=d; gravar('dias',d.data,d); }
+function salvarChk(data,itens){ S.chk[data]={data:data,itens:itens};
+  gravar('chk',data,{data:data,itens:itens}); }
+function salvarAcao(a){ S.acoes[a.id]=a; gravar('acoes',a.id,a); }
+function apagarAcao(id){ delete S.acoes[id]; remover('acoes',id); }
+function salvarQual(q){ S.qual[q.id]=q; gravar('qual',q.id,q); }
+function salvarAval(){ gravar('aval',mes,aval()); }
+function erroEscrita(e){
+  if(e&&e.code==='invalid_argument'){podeEscrever=false;render();}
+}
+
+/* ---------------- dias úteis ---------------- */
+function diasDoMes(m){
+  var a=m.split('-'),ano=+a[0],mm=+a[1],n=new Date(ano,mm,0).getDate(),r=[];
+  for(var i=1;i<=n;i++) r.push(m+'-'+p2(i));
+  return r;
+}
+function dow(iso){var a=iso.split('-');return new Date(+a[0],+a[1]-1,+a[2]).getDay();}
+function uteisPadrao(m){return diasDoMes(m).filter(function(d){var w=dow(d);return w>0&&w<6;});}
+function uteis(){
+  var f=cfg().folgas||[];
+  return uteisPadrao(mes).filter(function(d){return f.indexOf(d)<0;});
+}
+function ehUtil(d){return uteis().indexOf(d)>=0;}
+function decorridos(){
+  var h=hojeISO();
+  return uteis().filter(function(d){return d<=h;}).length;
+}
+function semanaDe(iso){
+  var dia=+iso.slice(8,10);
+  return Math.min(3,Math.floor((dia-1)/7));
+}
+
+/* ---------------- cálculo ---------------- */
+function totais(){
+  var m=cfg().metas||{}, u=uteis(), nu=u.length||1, dec=Math.min(decorridos(),nu);
+  var rest=Math.max(nu-dec,0);
+  var r={medC:0,medV:0,odoC:0,odoV:0,novMed:0,novOdo:0,medAg:0,odoAg:0,odoOrc:0};
+  u.forEach(function(d){var x=S.dias[d];if(!x)return;
+    r.medC+=num(x.medC);r.medV+=num(x.medV);r.odoC+=num(x.odoC);r.odoV+=num(x.odoV);
+    r.novMed+=num(x.novMed);r.novOdo+=num(x.novOdo);
+    r.medAg+=num(x.medAg);r.odoAg+=num(x.odoAg);r.odoOrc+=num(x.odoOrc);});
+  function bloco(meta,real){
+    meta=num(meta);
+    var diaria=nu?meta/nu:0, esperado=diaria*dec;
+    var falta=Math.max(meta-real,0);
+    var ritmo=rest>0?falta/rest:falta;
+    var proj=dec>0?(real/dec)*nu:0;
+    var atingido=meta>0?real/meta*100:0;
+    var aderencia=esperado>0?real/esperado*100:(real>0?100:0);
+    var st=meta<=0?'nd':(aderencia>=100?'ok':(aderencia>=90?'at':'cr'));
+    return {meta:meta,real:real,diaria:diaria,esperado:esperado,falta:falta,ritmo:ritmo,
+      proj:proj,atingido:atingido,aderencia:aderencia,dif:real-esperado,status:st};
+  }
+  return {nu:nu,dec:dec,rest:rest,
+    medC:bloco(m.medC,r.medC),medV:bloco(m.medV,r.medV),
+    odoC:bloco(m.odoC,r.odoC),odoV:bloco(m.odoV,r.odoV),
+    novMed:bloco(m.novMed,r.novMed),novOdo:bloco(m.novOdo,r.novOdo),
+    f:r};
+}
+function classe(st){return st==='ok'?'p-verde':st==='at'?'p-ambar':st==='cr'?'p-vermelho':'p-rosa';}
+function rotulo(st){return st==='ok'?'No ritmo':st==='at'?'Atenção':st==='cr'?'Crítico':'Sem meta';}
+function barraCl(st){return st==='ok'?'ok':st==='at'?'at':st==='cr'?'cr':'';}
+
+/* ---------------- diagnóstico ---------------- */
+function diagnosticos(){
+  var t=totais(),out=[];
+  if(!temMeta()){
+    out.push({st:'at',h:'Cadastre as metas do mês',
+      p:'Sem meta mensal o painel não calcula ritmo, projeção nem diferença. Abra a tela Metas e informe as quatro metas da unidade.'});
+    return out;
+  }
+  if(t.dec===0){
+    out.push({st:'',h:'O mês ainda não começou a contar',
+      p:'Nenhum dia útil decorrido até hoje. Assim que o primeiro lançamento entrar, o diagnóstico aparece aqui.'});
+    return out;
+  }
+  [['Medicina','consultas',t.medC,'consultas'],['Medicina','vendas',t.medV,'reais'],
+   ['Odontologia','consultas',t.odoC,'consultas'],['Odontologia','vendas',t.odoV,'reais']]
+  .forEach(function(x){
+    var area=x[0],ind=x[1],b=x[2],un=x[3];
+    if(b.meta<=0) return;
+    var nome=area+' · '+ind;
+    if(b.status==='ok'){
+      out.push({st:'ok',h:nome+' está no ritmo',
+        p:'Realizado de '+(un==='reais'?brl(b.real):inte(b.real))+' contra '+(un==='reais'?brl(b.esperado):inte(b.esperado))+
+          ' esperados até hoje. Mantendo essa média, o mês fecha em '+(un==='reais'?brl(b.proj):inte(b.proj))+'.'});
+    } else {
+      var abaixo=100-b.aderencia;
+      var falta=b.esperado-b.real;
+      out.push({st:b.status,h:nome+' está '+pct(abaixo)+' abaixo do ritmo esperado',
+        p:'Faltam '+(un==='reais'?brl(falta):inte(falta))+' para recuperar o planejamento até hoje. '+
+          'Para fechar a meta, o ritmo precisa subir para '+(un==='reais'?brl(b.ritmo):inte(b.ritmo))+
+          ' por dia útil nos '+t.rest+' dias que restam. '+prioridade()});
+    }
+  });
+  return out;
+}
+function prioridade(){
+  var s=semanaDe(hojeISO().slice(0,7)===mes?hojeISO():mes+'-01');
+  return 'A prioridade desta semana é: '+SEMANAS[s][1];
+}
+function temMeta(){
+  var m=cfg().metas||{};
+  return num(m.medC)+num(m.medV)+num(m.odoC)+num(m.odoV)>0;
+}
+
+/* ---------------- funil ---------------- */
+function etapa(nome,valor,maxv,cor,fmt){
+  var w=maxv>0?Math.max(2,Math.min(100,valor/maxv*100)):0;
+  return '<div class="fet"><span class="nm">'+esc(nome)+'</span>'+
+    '<span class="bar"><i style="width:'+w.toFixed(1)+'%;background:'+cor+'"></i></span>'+
+    '<span class="vl" style="color:'+cor+'">'+fmt(valor)+'</span></div>';
+}
+function seta(txt){
+  return '<div class="fseta"><span>↓</span><span>'+esc(txt)+'</span></div>';
+}
+function funilArea(titulo,cor,pessoas,dinheiro){
+  var h='<div class="card"><div style="display:flex;justify-content:space-between;'+
+    'align-items:baseline;gap:10px;flex-wrap:wrap"><h3>'+esc(titulo)+'</h3>'+
+    '<span class="pill p-rosa">funil do mês</span></div><div class="fun">';
+  var maxp=pessoas.length?pessoas[0][1]:0;
+  pessoas.forEach(function(e,i){
+    h+=etapa(e[0],e[1],maxp,cor,inte);
+    if(e[2]) h+=seta(e[2]);
+  });
+  if(dinheiro&&dinheiro.length){
+    var maxd=dinheiro[0][1];
+    dinheiro.forEach(function(e,i){
+      h+=etapa(e[0],e[1],maxd,cor,brl);
+      if(e[2]) h+=seta(e[2]);
+    });
+  }
+  return h+'</div></div>';
+}
+function telaFunil(){
+  var t=totais(),f=t.f;
+  var comp=f.medAg>0?f.medC/f.medAg*100:0;
+  var compO=f.odoAg>0?f.odoC/f.odoAg*100:0;
+  var conv=f.odoOrc>0?f.odoV/f.odoOrc*100:0;
+  var porAt=f.medC>0?f.medV/f.medC:0;
+  var orcAt=f.odoC>0?f.odoOrc/f.odoC:0;
+  var temMed=f.medAg||f.medC||f.medV, temOdo=f.odoAg||f.odoC||f.odoOrc||f.odoV;
+  if(!temMed&&!temOdo)
+    return '<div class="secao"><h2>O funil da unidade</h2>'+
+      '<p class="sub">Comece a lançar os dias e o funil aparece aqui: quem foi agendado, quem '+
+      'chegou, quanto foi orçado e quanto fechou.</p></div>';
+  var h='<div class="secao"><h2>O funil da unidade</h2>'+
+    '<p class="sub">Do agendamento até o dinheiro. Cada etapa é o que sobrou da anterior — é aqui '+
+    'que se enxerga onde a unidade perde gente e onde perde venda.</p><div class="grid g2">';
+  h+=funilArea('Medicina','#0B2A5B',
+    [['Agendamentos',f.medAg,f.medAg>0?pct(comp)+' comparecem':''],
+     ['Atendimentos',f.medC,f.medC>0?brl(porAt)+' por pessoa atendida':'']],
+    f.medV>0?[['Faturamento',f.medV,'']]:null);
+  h+=funilArea('Odontologia','#1565C0',
+    [['Agendamentos',f.odoAg,f.odoAg>0?pct(compO)+' comparecem':''],
+     ['Atendimentos',f.odoC,f.odoC>0?brl(orcAt)+' de orçamento por atendido':'']],
+    (f.odoOrc>0||f.odoV>0)?[['Orçado',f.odoOrc,f.odoOrc>0?pct(conv)+' de conversão em valor':''],
+                            ['Efetivado',f.odoV,'']]:null);
+  h+='</div>';
+  var mesa=f.odoOrc-f.odoV;
+  if(mesa>0) h+='<div class="aviso" style="margin-top:12px">Ficou na mesa este mês: <strong>'+
+    brl(mesa)+'</strong> em orçamento apresentado e não fechado.</div>';
+  return h+'</div>';
+}
+
+/* ---------------- telas ---------------- */
+function kpi(rot,val,ctx,st){
+  return '<div class="card kpi"><div class="rot">'+esc(rot)+'</div>'+
+    '<div class="val">'+val+'</div>'+
+    (st?'<div style="margin-top:8px"><span class="pill '+classe(st)+'">'+rotulo(st)+'</span></div>':'')+
+    (ctx?'<div class="ctx">'+ctx+'</div>':'')+'</div>';
+}
+function blocoArea(titulo,bc,bv,unC,unV){
+  var h='<div class="card"><h2>'+esc(titulo)+'</h2>';
+  [[ 'Consultas',bc,unC],['Vendas',bv,unV]].forEach(function(x){
+    var b=x[1],fm=x[2]==='R$'?brl:inte;
+    h+='<div style="margin-top:14px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'+
+      '<strong style="font-family:var(--display);font-size:15px">'+x[0]+'</strong>'+
+      '<span class="pill '+classe(b.status)+'">'+rotulo(b.status)+'</span></div>'+
+      '<div style="font-family:var(--display);font-size:26px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums">'+
+        fm(b.real)+'<span style="font-size:14px;color:var(--suave);font-weight:600"> de '+fm(b.meta)+'</span></div>'+
+      '<div class="barra '+barraCl(b.status)+'"><i style="width:'+Math.min(100,Math.max(0,b.atingido))+'%"></i></div>'+
+      '<div class="ctx" style="margin-top:7px;color:var(--suave);font-size:13px">'+
+        pct(b.atingido)+' da meta · esperado até hoje '+fm(b.esperado)+' · '+
+        (b.dif>=0?'<span style="color:var(--verde);font-weight:700">+'+fm(b.dif)+'</span>':
+                  '<span style="color:var(--vermelho);font-weight:700">'+fm(b.dif)+'</span>')+
+      '</div>'+
+      '<div class="ctx">Faltam '+fm(b.falta)+' · ritmo necessário '+fm(b.ritmo)+' por dia útil · projeção '+fm(b.proj)+'</div>'+
+      '</div>';
+  });
+  return h+'</div>';
+}
+
+function telaVisao(){
+  var t=totais(),c=cfg();
+  var h='';
+  if(!temMeta()) h+='<div class="aviso" style="margin-bottom:16px">Comece pela tela <strong>Metas</strong>: sem as metas do mês nada aqui é calculado.</div>';
+  h+=telaFunil();
+  h+='<div class="secao"><h2>O que preciso acompanhar</h2>'+
+     '<p class="sub">O semáforo compara o realizado com o que era esperado até hoje, e não com a '+
+     'meta cheia do mês. <span class="pill p-verde">No ritmo</span> está em dia · '+
+     '<span class="pill p-ambar">Atenção</span> está entre 90% e 100% do esperado · '+
+     '<span class="pill p-vermelho">Crítico</span> está abaixo de 90%.</p>'+
+     '<p class="sub">'+esc(c.unidade)+' · '+t.nu+' dias úteis no mês · '+t.dec+' decorridos · '+t.rest+' restantes</p>'+
+     '<div class="grid g4">'+
+       kpi('Dias úteis decorridos',t.dec+' de '+t.nu,'Restam '+t.rest+' dias para virar o mês')+
+       kpi('Consultas medicina',inte(t.medC.real),
+           t.medC.meta?pct(t.medC.atingido)+' da meta':'Indicador de apoio · sem meta',t.medC.status)+
+       kpi('Consultas odontologia',inte(t.odoC.real),
+           t.odoC.meta?pct(t.odoC.atingido)+' da meta':'Indicador de apoio · sem meta',t.odoC.status)+
+       kpi('Pacientes novos',inte(t.novMed.real+t.novOdo.real),'Medicina '+inte(t.novMed.real)+' · Odonto '+inte(t.novOdo.real),
+           (t.novMed.meta+t.novOdo.meta)>0?t.novOdo.status:'')+
+       kpi('Vendas no mês',brl(t.medV.real+t.odoV.real),'Medicina '+brl(t.medV.real)+' · Odonto '+brl(t.odoV.real))+
+     '</div></div>';
+  h+='<div class="secao"><div class="grid g2">'+
+      blocoArea('Medicina',t.medC,t.medV,'un','R$')+
+      blocoArea('Odontologia',t.odoC,t.odoV,'un','R$')+
+     '</div></div>';
+
+  var pior=pioreArea();
+  if(pior) h+='<div class="secao"><div class="aviso">Maior necessidade de intervenção agora: <strong>'+esc(pior)+'</strong>.</div></div>';
+
+  h+='<div class="secao"><h2>O que preciso corrigir</h2><p class="sub">Diagnóstico gerado a partir dos lançamentos já registrados.</p>';
+  diagnosticos().forEach(function(d){
+    h+='<div class="diag '+d.st+'"><h4>'+esc(d.h)+'</h4><p>'+esc(d.p)+'</p></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="secao"><h2>O que preciso fazer hoje</h2><p class="sub">'+SEMANAS[semanaDe(hojeISO())][0]+'</p>'+
+     '<div class="card">'+listaCheck(hojeISO(),true)+'</div></div>';
+  return h;
+}
+function pioreArea(){
+  var t=totais(),pior=null,menor=1e9;
+  [['Medicina · consultas',t.medC],['Medicina · vendas',t.medV],
+   ['Odontologia · consultas',t.odoC],['Odontologia · vendas',t.odoV]].forEach(function(x){
+    if(x[1].meta<=0) return;
+    if(x[1].aderencia<menor){menor=x[1].aderencia;pior=x[0];}
+  });
+  return (pior&&menor<100)?pior+' ('+pct(100-menor)+' abaixo do ritmo)':null;
+}
+
+function telaDia(){
+  var d=S.diaSel||hojeISO();
+  if(d.slice(0,7)!==mes) d=mes+'-01';
+  var r=S.dias[d]||{data:d,medAg:'',medC:'',medV:'',odoAg:'',odoC:'',odoV:'',odoOrc:'',novMed:'',novOdo:'',acao:'',feita:'',status:'Pendente'};
+  var util=ehUtil(d), t=totais();
+  var h='<div class="secao"><h2>Lançar o dia</h2><p class="sub">Os números entram aqui e todo o painel se recalcula sozinho.</p>';
+  h+='<div class="card"><div class="grid g4">'+
+     '<div class="campo"><label for="dData">Dia</label><input type="date" id="dData" value="'+d+'" min="'+mes+'-01" max="'+diasDoMes(mes).slice(-1)[0]+'"></div>'+
+     '<div class="campo"><label for="dMedAg">Agendamentos medicina</label><input type="number" min="0" step="1" id="dMedAg" value="'+esc(r.medAg)+'"></div>'+
+     '<div class="campo"><label for="dMedC">Consultas medicina atendidas</label><input type="number" min="0" step="1" id="dMedC" value="'+esc(r.medC)+'"></div>'+
+     '<div class="campo"><label for="dMedV">Vendas medicina (R$)</label><input type="number" min="0" step="0.01" id="dMedV" value="'+esc(r.medV)+'"></div>'+
+     '<div class="campo"><label for="dOdoAg">Agendamentos odontologia</label><input type="number" min="0" step="1" id="dOdoAg" value="'+esc(r.odoAg)+'"></div>'+
+     '<div class="campo"><label for="dOdoC">Consultas odontologia atendidas</label><input type="number" min="0" step="1" id="dOdoC" value="'+esc(r.odoC)+'"></div>'+
+     '<div class="campo"><label for="dOdoOrc">Orçado odontologia (R$)</label><input type="number" min="0" step="0.01" id="dOdoOrc" value="'+esc(r.odoOrc)+'"></div>'+
+     '<div class="campo"><label for="dOdoV">Vendas odontologia (R$)</label><input type="number" min="0" step="0.01" id="dOdoV" value="'+esc(r.odoV)+'"></div>'+
+     '<div class="campo"><label for="dNovMed">Pacientes novos · medicina</label><input type="number" min="0" step="1" id="dNovMed" value="'+esc(r.novMed)+'"></div>'+
+     '<div class="campo"><label for="dNovOdo">Pacientes novos · odontologia</label><input type="number" min="0" step="1" id="dNovOdo" value="'+esc(r.novOdo)+'"></div>'+
+     '</div>';
+  if(!util) h+='<p class="nota">Este dia está marcado como não útil, então não entra no cálculo de metas. Você pode mudar isso no calendário.</p>';
+  h+='<div style="margin-top:16px" class="grid g2">'+
+     '<div class="campo"><label for="dAcao">Ação tática prevista</label><input type="text" id="dAcao" value="'+esc(r.acao)+'" placeholder="'+esc(SEMANAS[semanaDe(d)][1].slice(0,60))+'"></div>'+
+     '<div class="campo"><label for="dFeita">Ação efetivamente executada</label><input type="text" id="dFeita" value="'+esc(r.feita)+'" placeholder="O que de fato foi feito"></div>'+
+     '<div class="campo"><label for="dStatus">Status da entrega</label><select id="dStatus">'+
+       STATUS.map(function(s){return '<option'+(s===r.status?' selected':'')+'>'+s+'</option>';}).join('')+
+     '</select></div></div>';
+  h+='<div class="linhaBtn"><button class="btn" data-ac="salvarDia">Salvar o dia</button>'+
+     '<button class="btn sec" data-ac="irHoje">Ir para hoje</button></div></div>';
+
+  var meta=cfg().metas||{};
+  var nu=t.nu||1;
+  h+='<div class="secao"><h3>Meta deste dia útil</h3><div class="grid g4" style="margin-top:10px">'+
+     kpi('Consultas medicina',inte(num(meta.medC)/nu))+
+     kpi('Vendas medicina',brl(num(meta.medV)/nu))+
+     kpi('Consultas odontologia',inte(num(meta.odoC)/nu))+
+     kpi('Vendas odontologia',brl(num(meta.odoV)/nu))+
+     kpi('Pacientes novos',inte((num(meta.novMed)+num(meta.novOdo))/nu),'Medicina e odontologia somadas')+
+     '</div></div>';
+
+  h+='<div class="secao"><h3>Lançamentos do mês</h3><div class="card rolagem" style="margin-top:10px">'+tabelaDias()+'</div></div>';
+  return h+'</div>';
+}
+function tabelaDias(){
+  var u=uteis(), meta=cfg().metas||{}, nu=u.length||1;
+  var lin=u.map(function(d){
+    var x=S.dias[d]||{};
+    var mc=num(x.medC),mv=num(x.medV),oc=num(x.odoC),ov=num(x.odoV);
+    var alvoC=num(meta.medC)/nu, alvoO=num(meta.odoC)/nu;
+    function sinal(v,alvo){
+      if(alvo<=0) return '';
+      return v>=alvo?'<span class="pill p-verde">ok</span>':'<span class="pill p-vermelho">'+inte(alvo-v)+' abaixo</span>';
+    }
+    var nm=num(x.novMed),no=num(x.novOdo);
+    var temAlgo=mc||mv||oc||ov||nm||no;
+    return '<tr><td><strong>'+(+d.slice(8,10))+'</strong> <span style="color:var(--suave)">'+DOW[dow(d)]+'</span></td>'+
+      '<td class="num" style="color:var(--suave)">'+(temAlgo?inte(num(x.medAg)):'—')+'</td>'+
+      '<td class="num">'+(temAlgo?inte(mc):'—')+'</td><td>'+sinal(mc,alvoC)+'</td>'+
+      '<td class="num">'+(temAlgo?brl(mv):'—')+'</td>'+
+      '<td class="num" style="color:var(--suave)">'+(temAlgo?inte(num(x.odoAg)):'—')+'</td>'+
+      '<td class="num">'+(temAlgo?inte(oc):'—')+'</td><td>'+sinal(oc,alvoO)+'</td>'+
+      '<td class="num" style="color:var(--suave)">'+(temAlgo?brl(num(x.odoOrc)):'—')+'</td>'+
+      '<td class="num">'+(temAlgo?brl(ov):'—')+'</td>'+
+      '<td class="num">'+(temAlgo?inte(nm+no):'—')+'</td>'+
+      '<td>'+esc(x.status||'—')+'</td>'+
+      '<td><button class="btn sec mini" data-ac="editar" data-d="'+d+'">Editar</button></td></tr>';
+  }).join('');
+  return '<table><thead><tr><th>Dia</th><th class="num">Agend. med.</th><th class="num">Cons. med.</th><th></th>'+
+    '<th class="num">Vendas med.</th>'+
+    '<th class="num">Agend. odo.</th><th class="num">Cons. odo.</th><th></th>'+
+    '<th class="num">Orçado odo.</th><th class="num">Vendas odo.</th><th class="num">Novos</th>'+
+    '<th>Status</th><th></th></tr></thead>'+
+    '<tbody>'+(lin||'<tr><td colspan="13" class="vazio">Nenhum dia útil neste mês.</td></tr>')+'</tbody></table>';
+}
+
+function listaCheck(data,compacto){
+  var c=(S.chk[data]||{}).itens||[];
+  var feitos=c.length;
+  var h='';
+  if(!compacto) h+='<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">'+
+    '<h3>Checklist de '+(+data.slice(8,10))+'/'+data.slice(5,7)+'</h3>'+
+    '<span class="pill p-rosa">'+feitos+' de '+CHECK.length+' · '+pct(feitos/CHECK.length*100)+'</span></div>';
+  else h+='<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">'+
+    '<strong style="font-family:var(--display)">Checklist de hoje</strong>'+
+    '<span class="pill p-rosa">'+feitos+' de '+CHECK.length+'</span></div>';
+  h+='<div class="barra"><i style="width:'+(feitos/CHECK.length*100)+'%"></i></div><div style="margin-top:8px">';
+  CHECK.forEach(function(nome,i){
+    var ok=c.indexOf(i)>=0;
+    h+='<label class="chk'+(ok?' feito':'')+'"><input type="checkbox" data-ac="chk" data-d="'+data+'" data-i="'+i+'"'+(ok?' checked':'')+'><span>'+esc(nome)+'</span></label>';
+  });
+  return h+'</div>';
+}
+function telaCheck(){
+  var d=S.chkSel||hojeISO();
+  if(d.slice(0,7)!==mes) d=mes+'-01';
+  var u=uteis(),somaF=0;
+  u.forEach(function(x){somaF+=((S.chk[x]||{}).itens||[]).length;});
+  var mediaMes=u.length?somaF/(u.length*CHECK.length)*100:0;
+  var h='<div class="secao"><h2>Checklist diário da supervisora</h2>'+
+    '<p class="sub">Dez rotinas que sustentam o resultado. Marque conforme executa.</p>'+
+    '<div class="grid g3" style="margin-bottom:14px">'+
+      kpi('Execução do dia',pct((((S.chk[d]||{}).itens||[]).length)/CHECK.length*100))+
+      kpi('Média do mês',pct(mediaMes),'Considerando os '+u.length+' dias úteis')+
+      kpi('Dias com checklist',String(u.filter(function(x){return ((S.chk[x]||{}).itens||[]).length>0;}).length))+
+    '</div>'+
+    '<div class="card"><div class="campo" style="max-width:240px;margin-bottom:14px">'+
+      '<label for="cData">Dia</label><input type="date" id="cData" value="'+d+'" min="'+mes+'-01" max="'+diasDoMes(mes).slice(-1)[0]+'"></div>'+
+      listaCheck(d,false)+'</div></div>';
+  return h;
+}
+
+function telaCal(){
+  var u=uteis(), meta=cfg().metas||{}, nu=u.length||1, dias=diasDoMes(mes);
+  var primeiro=dow(dias[0]);
+  var h='<div class="secao"><h2>Calendário tático</h2>'+
+    '<p class="sub">Clique num dia para lançar. Clique no cadeado para marcar o dia como não útil.</p>';
+  SEMANAS.forEach(function(s,i){
+    h+='<div class="diag'+(semanaDe(hojeISO())===i&&hojeISO().slice(0,7)===mes?' ok':'')+'" style="margin-bottom:8px">'+
+       '<div class="sem">'+esc(s[0])+'</div><p>'+esc(s[1])+'</p></div>';
+  });
+  h+='<div class="card" style="margin-top:14px"><div class="cal">';
+  DOW.forEach(function(d){h+='<div class="hd">'+d+'</div>';});
+  for(var i=0;i<primeiro;i++) h+='<div></div>';
+  dias.forEach(function(d){
+    var util=ehUtil(d), x=S.dias[d]||{}, fds=dow(d)===0||dow(d)===6;
+    var cls='dia'+(util?'':' off')+(d===hojeISO()?' hoje':'');
+    var st=x.status;
+    var tag=st==='Concluída'?'<span class="tag p-verde">feita</span>':
+            st==='Em andamento'?'<span class="tag p-ambar">andando</span>':
+            st==='Não executada'?'<span class="tag p-vermelho">não feita</span>':'';
+    h+='<div class="'+cls+'" data-ac="dia" data-d="'+d+'">'+
+       '<div style="display:flex;justify-content:space-between;align-items:center">'+
+       '<span class="n">'+(+d.slice(8,10))+'</span>'+
+       (fds?'':'<button class="btn sec mini" style="padding:2px 8px;font-size:10px" data-ac="toggleUtil" data-d="'+d+'">'+(util?'útil':'folga')+'</button>')+
+       '</div>';
+    if(util){
+      h+='<div class="mini">meta '+inte(num(meta.medC)/nu)+' med · '+inte(num(meta.odoC)/nu)+' odo</div>';
+      if(x.medC||x.odoC) h+='<div class="mini" style="color:var(--rosa-escuro);font-weight:700">feito '+inte(x.medC)+' · '+inte(x.odoC)+'</div>';
+      if(x.acao) h+='<div class="mini" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.acao)+'</div>';
+      h+=tag;
+    }
+    h+='</div>';
+  });
+  h+='</div><div class="legenda"><span><i style="background:var(--verde)"></i>ação concluída</span>'+
+     '<span><i style="background:var(--ambar)"></i>em andamento</span>'+
+     '<span><i style="background:var(--vermelho)"></i>não executada</span>'+
+     '<span><i style="background:#F1F5FA;border:1px dashed var(--rosa-pastel)"></i>dia não útil</span></div></div></div>';
+  return h;
+}
+
+function telaAcoes(){
+  var ls=Object.keys(S.acoes).map(function(k){return S.acoes[k];});
+  var hoje=hojeISO();
+  ls.sort(function(a,b){
+    var pa=prio(a),pb=prio(b);
+    if(pa!==pb) return pa-pb;
+    return (a.prazo||'9999').localeCompare(b.prazo||'9999');
+  });
+  function prio(a){
+    if(a.status==='Concluída') return 3;
+    if(a.prazo&&a.prazo<hoje) return 0;
+    if(a.prazo&&a.prazo<=soma(hoje,3)) return 1;
+    return 2;
+  }
+  var atrasadas=ls.filter(function(a){return a.status!=='Concluída'&&a.prazo&&a.prazo<hoje;}).length;
+  var abertas=ls.filter(function(a){return a.status!=='Concluída';}).length;
+  var h='<div class="secao"><h2>Plano de ação — o que vira o jogo?</h2>'+
+    '<p class="sub">Problema, causa, ação, dono e prazo. O que não tem dono e data não vira resultado.</p>'+
+    '<div class="grid g3" style="margin-bottom:14px">'+
+      kpi('Ações em aberto',String(abertas))+
+      kpi('Atrasadas',String(atrasadas),atrasadas?'Precisam de resposta hoje':'Nenhuma em atraso',atrasadas?'cr':'ok')+
+      kpi('Concluídas',String(ls.length-abertas))+
+    '</div>';
+  h+='<div class="card"><h3>Nova ação</h3><div class="grid g2" style="margin-top:12px">'+
+    '<div class="campo"><label for="aProb">Problema identificado</label><input type="text" id="aProb"></div>'+
+    '<div class="campo"><label for="aCausa">Causa provável</label><input type="text" id="aCausa"></div>'+
+    '<div class="campo"><label for="aAcao">Ação corretiva</label><input type="text" id="aAcao"></div>'+
+    '<div class="campo"><label for="aResp">Responsável</label><input type="text" id="aResp"></div>'+
+    '<div class="campo"><label for="aPrazo">Prazo</label><input type="date" id="aPrazo"></div>'+
+    '<div class="campo"><label for="aEsp">Resultado esperado</label><input type="text" id="aEsp"></div>'+
+    '</div><div class="linhaBtn"><button class="btn" data-ac="novaAcao">Adicionar ação</button></div></div>';
+  h+='<div class="card rolagem" style="margin-top:14px"><table><thead><tr>'+
+    '<th>Problema</th><th>Causa</th><th>Ação</th><th>Responsável</th><th>Prazo</th>'+
+    '<th>Esperado</th><th>Alcançado</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!ls.length) h+='<tr><td colspan="9" class="vazio">Nenhuma ação cadastrada ainda. A primeira costuma sair do diagnóstico da visão geral.</td></tr>';
+  ls.forEach(function(a){
+    var atrasada=a.status!=='Concluída'&&a.prazo&&a.prazo<hoje;
+    h+='<tr><td><strong>'+esc(a.problema)+'</strong></td><td>'+esc(a.causa)+'</td><td>'+esc(a.acao)+'</td>'+
+      '<td>'+esc(a.resp)+'</td><td class="'+(atrasada?'atraso':'')+'">'+(a.prazo?a.prazo.split('-').reverse().join('/'):'—')+(atrasada?' ⚑':'')+'</td>'+
+      '<td>'+esc(a.esperado)+(a.concluidoEm?'<div style="color:var(--verde);font-size:12px;font-weight:700">concluída em '+a.concluidoEm.split('-').reverse().join('/')+(a.prazo?(a.concluidoEm<=a.prazo?' · no prazo':' · fora do prazo'):'')+'</div>':'')+'</td>'+
+      '<td><input type="text" data-ac="acAlc" data-id="'+a.id+'" value="'+esc(a.alcancado||'')+'" placeholder="—"></td>'+
+      '<td><select data-ac="acSt" data-id="'+a.id+'">'+STATUS.map(function(s){
+        return '<option'+(s===a.status?' selected':'')+'>'+s+'</option>';}).join('')+'</select></td>'+
+      '<td><button class="btn sec mini" data-ac="delAcao" data-id="'+a.id+'">Remover</button></td></tr>';
+  });
+  return h+'</tbody></table></div></div>';
+}
+function soma(iso,n){
+  var a=iso.split('-'),d=new Date(+a[0],+a[1]-1,+a[2]+n);
+  return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+}
+
+function telaQual(){
+  var h='<div class="secao"><h2>Objetivos qualitativos</h2>'+
+    '<p class="sub">O que não aparece no número mas decide o resultado. Nota de 1 a 5, com responsável, prazo e evidência.</p>';
+  var soma=0,n=0;
+  QUAL.forEach(function(t){var q=S.qual[chave(t)];if(q&&num(q.nota)){soma+=num(q.nota);n++;}});
+  h+='<div class="grid g3" style="margin-bottom:14px">'+
+     kpi('Temas avaliados',n+' de '+QUAL.length)+
+     kpi('Média geral',n?(soma/n).toFixed(1).replace('.',','):'—','Escala de 1 a 5')+
+     kpi('Com plano definido',String(QUAL.filter(function(t){var q=S.qual[chave(t)];return q&&q.resp;}).length))+
+     '</div>';
+  QUAL.forEach(function(t){
+    var q=S.qual[chave(t)]||{id:chave(t),tema:t,nota:'',obs:'',resp:'',prazo:'',evid:''};
+    var cor=num(q.nota)>=4?'p-verde':num(q.nota)>=3?'p-ambar':num(q.nota)?'p-vermelho':'p-rosa';
+    h+='<div class="card" style="margin-bottom:12px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'+
+      '<h3>'+esc(t)+'</h3><span class="pill '+cor+'">'+(q.nota?('nota '+q.nota):'sem nota')+'</span></div>'+
+      '<div class="grid g4" style="margin-top:12px">'+
+      '<div class="campo"><label>Nota (1 a 5)</label><select data-ac="qNota" data-id="'+q.id+'">'+
+        '<option value=""'+(q.nota?'':' selected')+'>—</option>'+
+        [1,2,3,4,5].map(function(v){return '<option'+(String(q.nota)===String(v)?' selected':'')+'>'+v+'</option>';}).join('')+
+      '</select></div>'+
+      '<div class="campo"><label>Responsável</label><input type="text" data-ac="qResp" data-id="'+q.id+'" value="'+esc(q.resp)+'"></div>'+
+      '<div class="campo"><label>Prazo</label><input type="date" data-ac="qPrazo" data-id="'+q.id+'" value="'+esc(q.prazo)+'"></div>'+
+      '<div class="campo"><label>Evidência</label><input type="text" data-ac="qEvid" data-id="'+q.id+'" value="'+esc(q.evid)+'" placeholder="Foto, print, registro"></div>'+
+      '</div><div class="campo" style="margin-top:10px"><label>Observação</label>'+
+      '<textarea data-ac="qObs" data-id="'+q.id+'" placeholder="O que foi observado na prática">'+esc(q.obs)+'</textarea></div></div>';
+  });
+  return h+'</div>';
+}
+function chave(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+  .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+
+function aval(){
+  if(!S.aval[mes]) S.aval[mes]={mes:mes,nome:'',notas:{},pos:'',opo:'',plano:''};
+  return S.aval[mes];
+}
+function telaCoord(){
+  var a=aval(),soma=0,resp=0;
+  CRIT.forEach(function(c,i){var v=a.notas[i];if(v!=null&&v!==''){soma+=num(v);resp++;}});
+  var max=CRIT.length*2;
+  var fx = resp<CRIT.length?null:(soma>=14?['Protagonista','p-verde']:soma>=10?['Em desenvolvimento','p-ambar']:
+            soma>=6?['Reativo','p-vermelho']:['Crítico','p-vermelho']);
+  var h='<div class="secao"><h2>Avaliação do coordenador</h2>'+
+    '<p class="sub">Oito perguntas, resposta objetiva. A classificação sai da soma.</p>'+
+    '<div class="grid g3" style="margin-bottom:14px">'+
+      kpi('Pontuação',soma+' de '+max,resp<CRIT.length?('Faltam '+(CRIT.length-resp)+' respostas'):'Todas as perguntas respondidas')+
+      kpi('Classificação',fx?'<span class="pill '+fx[1]+'" style="font-size:16px">'+fx[0]+'</span>':'—',fx?'':'Responda as oito para classificar')+
+      kpi('Respondidas',resp+' de '+CRIT.length)+
+    '</div>';
+  h+='<div class="card"><div class="campo" style="max-width:360px"><label for="cNome">Nome do coordenador</label>'+
+     '<input type="text" id="cNome" value="'+esc(a.nome)+'"></div><div style="margin-top:6px">';
+  CRIT.forEach(function(c,i){
+    h+='<div style="padding:12px 0;border-bottom:1px solid var(--linha)">'+
+      '<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">'+
+      '<strong style="font-weight:600">'+esc(c)+'</strong>'+
+      '<select data-ac="avNota" data-i="'+i+'" style="max-width:170px">'+
+        '<option value=""'+(a.notas[i]==null||a.notas[i]===''?' selected':'')+'>—</option>'+
+        '<option value="2"'+(String(a.notas[i])==='2'?' selected':'')+'>Sim</option>'+
+        '<option value="1"'+(String(a.notas[i])==='1'?' selected':'')+'>Parcialmente</option>'+
+        '<option value="0"'+(String(a.notas[i])==='0'?' selected':'')+'>Não</option>'+
+      '</select></div></div>';
+  });
+  h+='</div><div class="grid g2" style="margin-top:16px">'+
+     '<div class="campo"><label>Pontos positivos</label><textarea data-ac="avPos">'+esc(a.pos)+'</textarea></div>'+
+     '<div class="campo"><label>Oportunidades de melhoria</label><textarea data-ac="avOpo">'+esc(a.opo)+'</textarea></div>'+
+     '<div class="campo"><label>Plano de desenvolvimento</label><textarea data-ac="avPlano">'+esc(a.plano)+'</textarea></div>'+
+     '</div></div>';
+  if(fx) h+='<div class="diag '+(soma>=14?'ok':soma>=10?'at':'cr')+'" style="margin-top:14px">'+
+    '<h4>Síntese</h4><p>'+esc(a.nome||'O coordenador')+' somou '+soma+' de '+max+' pontos e está classificado como <strong>'+fx[0]+'</strong>. '+
+    (soma>=14?'Sustente o ritmo com autonomia e registre as boas práticas para replicar.':
+     soma>=10?'Está no caminho: o foco é transformar acompanhamento em ação sem depender de cobrança.':
+     'Precisa de acompanhamento próximo, com rotina de checagem e metas claras por semana.')+'</p></div>';
+  return h+'</div>';
+}
+
+function telaEvol(){
+  var t=totais(),u=uteis();
+  var h='<div class="secao"><h2>Relatório de evolução</h2>'+
+    '<p class="sub">Semana a semana, com base nos lançamentos registrados.</p>';
+  h+='<div class="card rolagem"><table><thead><tr><th>Semana</th>'+
+     '<th class="num">Cons. med.</th><th class="num">Vendas med.</th>'+
+     '<th class="num">Cons. odo.</th><th class="num">Vendas odo.</th>'+
+     '<th class="num">Novos pac.</th>'+
+     '<th class="num">Dias úteis</th><th class="num">Ações concluídas</th></tr></thead><tbody>';
+  var tot=[0,0,0,0,0];
+  for(var s=0;s<4;s++){
+    var ds=u.filter(function(d){return semanaDe(d)===s;});
+    var v=[0,0,0,0,0],conc=0;
+    ds.forEach(function(d){var x=S.dias[d]||{};
+      v[0]+=num(x.medC);v[1]+=num(x.medV);v[2]+=num(x.odoC);v[3]+=num(x.odoV);
+      v[4]+=num(x.novMed)+num(x.novOdo);
+      if(x.status==='Concluída') conc++;});
+    for(var k=0;k<5;k++) tot[k]+=v[k];
+    h+='<tr><td><strong>'+(s+1)+'</strong> <span style="color:var(--suave)">'+esc(SEMANAS[s][0].split('·')[1].trim())+'</span></td>'+
+      '<td class="num">'+inte(v[0])+'</td><td class="num">'+brl(v[1])+'</td>'+
+      '<td class="num">'+inte(v[2])+'</td><td class="num">'+brl(v[3])+'</td>'+
+      '<td class="num">'+inte(v[4])+'</td>'+
+      '<td class="num">'+ds.length+'</td><td class="num">'+conc+' de '+ds.length+'</td></tr>';
+  }
+  h+='<tr style="background:var(--rosa-claro)"><td><strong>Mês</strong></td>'+
+     '<td class="num"><strong>'+inte(tot[0])+'</strong></td><td class="num"><strong>'+brl(tot[1])+'</strong></td>'+
+     '<td class="num"><strong>'+inte(tot[2])+'</strong></td><td class="num"><strong>'+brl(tot[3])+'</strong></td>'+
+     '<td class="num"><strong>'+inte(tot[4])+'</strong></td>'+
+     '<td class="num"><strong>'+u.length+'</strong></td><td></td></tr>';
+  h+='</tbody></table></div>';
+
+  h+='<div class="secao"><h3>Medicina e odontologia, lado a lado</h3>'+
+     '<div class="card" style="margin-top:10px">'+grafico()+'</div></div>';
+
+  h+='<div class="secao"><h3>Projeção de fechamento</h3><div class="grid g4" style="margin-top:10px">'+
+     kpi('Consultas medicina',inte(t.medC.proj),'Meta '+inte(t.medC.meta),t.medC.status)+
+     kpi('Vendas medicina',brl(t.medV.proj),'Meta '+brl(t.medV.meta),t.medV.status)+
+     kpi('Consultas odontologia',inte(t.odoC.proj),'Meta '+inte(t.odoC.meta),t.odoC.status)+
+     kpi('Vendas odontologia',brl(t.odoV.proj),'Meta '+brl(t.odoV.meta),t.odoV.status)+
+     '</div></div>';
+
+  h+='<div class="secao"><h3>Principais gargalos</h3>';
+  diagnosticos().forEach(function(d){
+    if(d.st==='ok') return;
+    h+='<div class="diag '+d.st+'"><h4>'+esc(d.h)+'</h4><p>'+esc(d.p)+'</p></div>';
+  });
+  var semGar=diagnosticos().filter(function(d){return d.st!=='ok';}).length===0;
+  if(semGar) h+='<div class="diag ok"><h4>Nenhum gargalo no ritmo</h4><p>Os quatro indicadores estão dentro do esperado para os dias úteis já decorridos.</p></div>';
+  h+='</div>';
+
+  var a=aval(),soma=0,resp=0;
+  CRIT.forEach(function(c,i){var v=a.notas[i];if(v!=null&&v!==''){soma+=num(v);resp++;}});
+  h+='<div class="secao"><h3>Evolução da coordenação</h3><div class="card">'+
+     (resp? '<p style="margin:0">Pontuação de '+soma+' em '+(CRIT.length*2)+' com '+resp+' de '+CRIT.length+' perguntas respondidas.</p>'
+          : '<p style="margin:0;color:var(--suave)">A avaliação do coordenador ainda não foi preenchida neste mês.</p>')+
+     '</div></div>';
+
+  h+='<div class="linhaBtn"><button class="btn" data-ac="exportar" id="btExp">Exportar relatório (CSV)</button></div>'+
+     '<p class="nota" id="notaExp">O arquivo traz o resumo do mês e um registro por dia útil.</p>';
+  return h+'</div>';
+}
+function grafico(){
+  var u=uteis(), meta=cfg().metas||{}, nu=u.length||1;
+  if(!u.length) return '<p class="vazio">Sem dias úteis para desenhar.</p>';
+  var alvoM=num(meta.medC)/nu, alvoO=num(meta.odoC)/nu;
+  var vals=u.map(function(d){var x=S.dias[d]||{};return [num(x.medC),num(x.odoC)];});
+  var maxV=Math.max(alvoM,alvoO,1);
+  vals.forEach(function(v){maxV=Math.max(maxV,v[0],v[1]);});
+  var W=Math.max(320,u.length*34), H=190, pad=26, bw=Math.max(5,(W-pad*2)/u.length/2.6);
+  var s='<div class="rolagem"><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Consultas por dia útil, medicina e odontologia">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#FFFFFF"></rect>';
+  [0,.5,1].forEach(function(f){
+    var y=pad+(H-pad*2)*(1-f);
+    s+='<line x1="'+pad+'" y1="'+y+'" x2="'+(W-6)+'" y2="'+y+'" stroke="#DCE6F1" stroke-width="1"></line>';
+    s+='<text x="4" y="'+(y+4)+'" font-size="9" fill="#64748B">'+Math.round(maxV*f)+'</text>';
+  });
+  u.forEach(function(d,i){
+    var x=pad+i*((W-pad*2)/u.length), v=vals[i];
+    [[v[0],'#0B2A5B',0],[v[1],'#9CC3EC',1]].forEach(function(b){
+      var hh=(H-pad*2)*(b[0]/maxV);
+      if(hh>0) s+='<rect x="'+(x+b[2]*(bw+2))+'" y="'+(H-pad-hh)+'" width="'+bw+'" height="'+hh+'" fill="'+b[1]+'" rx="2"></rect>';
+    });
+    if(u.length<=22||i%2===0)
+      s+='<text x="'+(x+bw)+'" y="'+(H-pad+12)+'" font-size="9" fill="#64748B" text-anchor="middle">'+(+d.slice(8,10))+'</text>';
+  });
+  if(alvoM>0){var ym=pad+(H-pad*2)*(1-alvoM/maxV);
+    s+='<line x1="'+pad+'" y1="'+ym+'" x2="'+(W-6)+'" y2="'+ym+'" stroke="#0B2A5B" stroke-width="1.5" stroke-dasharray="5 4"></line>';}
+  s+='</svg></div><div class="legenda"><span><i style="background:#0B2A5B"></i>consultas medicina</span>'+
+     '<span><i style="background:#9CC3EC"></i>consultas odontologia</span>'+
+     '<span><i style="background:#0B2A5B;height:2px;border-radius:0"></i>meta diária da medicina</span></div>';
+  return s;
+}
+
+function telaMetas(){
+  var c=cfg(),t=totais();
+  var h='<div class="secao"><h2>Metas do mês</h2>'+
+    '<p class="sub">O painel inteiro é calculado a partir daqui. Informe as metas reais da unidade.</p>'+
+    '<div class="card"><div class="grid g2">'+
+    '<div class="campo"><label for="mUnidade">Unidade</label><input type="text" id="mUnidade" value="'+esc(c.unidade)+'"></div>'+
+    '<div class="campo"><label for="mDias">Dias úteis do mês</label><input type="number" min="1" max="31" id="mDias" value="'+uteis().length+'" readonly>'+
+      '<p class="nota">Calculado de segunda a sexta. Marque feriados e folgas no calendário para ajustar.</p></div>'+
+    '</div><div class="grid g4" style="margin-top:12px">'+
+    '<div class="campo"><label for="mMedC">Meta de consultas · medicina</label><input type="number" min="0" step="1" id="mMedC" value="'+esc(c.metas.medC||'')+'"></div>'+
+    '<div class="campo"><label for="mMedV">Meta de vendas · medicina (R$)</label><input type="number" min="0" step="0.01" id="mMedV" value="'+esc(c.metas.medV||'')+'"></div>'+
+    '<div class="campo"><label for="mOdoC">Meta de consultas · odontologia</label><input type="number" min="0" step="1" id="mOdoC" value="'+esc(c.metas.odoC||'')+'"></div>'+
+    '<div class="campo"><label for="mOdoV">Meta de vendas · odontologia (R$)</label><input type="number" min="0" step="0.01" id="mOdoV" value="'+esc(c.metas.odoV||'')+'"></div>'+
+    '<div class="campo"><label for="mNovMed">Meta de pacientes novos · medicina</label><input type="number" min="0" step="1" id="mNovMed" value="'+esc(c.metas.novMed||'')+'"></div>'+
+    '<div class="campo"><label for="mNovOdo">Meta de pacientes novos · odontologia</label><input type="number" min="0" step="1" id="mNovOdo" value="'+esc(c.metas.novOdo||'')+'"></div>'+
+    '</div><p class="nota">As metas de pacientes novos são opcionais. Sem elas o painel ainda registra e soma a captação, só não calcula ritmo.</p>'+
+    '<div class="linhaBtn"><button class="btn" data-ac="salvarMetas">Salvar metas</button></div></div>';
+  h+='<div class="secao"><h3>Como fica a distribuição</h3><p class="sub">Meta mensal dividida pelos '+t.nu+' dias úteis.</p>'+
+    '<div class="grid g4">'+
+     kpi('Consultas medicina por dia',inte(t.medC.diaria),inte(t.medC.meta)+' no mês')+
+     kpi('Vendas medicina por dia',brl(t.medV.diaria),brl(t.medV.meta)+' no mês')+
+     kpi('Consultas odontologia por dia',inte(t.odoC.diaria),inte(t.odoC.meta)+' no mês')+
+     kpi('Vendas odontologia por dia',brl(t.odoV.diaria),brl(t.odoV.meta)+' no mês')+
+    '</div></div>';
+  return h+'</div>';
+}
+
+function colunas(h,fmt,cor,parcial){
+  var mx=Math.max.apply(null,h.concat(parcial!=null?[parcial]:[]))||1;
+  var f=fmt==='r'?brl:inte;
+  var n=h.length+(parcial!=null?1:0);
+  var W=Math.max(300,n*46),H=168,pad=24,bw=Math.min(34,(W-pad)/n-8);
+  var s='<div class="rolagem"><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Histórico mensal">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#FFFFFF"></rect>';
+  [0,0.5,1].forEach(function(k){
+    var y=10+(H-pad-10)*(1-k);
+    s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="#DCE6F1" stroke-width="1"></line>';
+  });
+  var todas=h.concat(parcial!=null?[parcial]:[]);
+  todas.forEach(function(v,i){
+    var alt=(H-pad-14)*(v/mx), x=4+i*((W-8)/n), ehP=(parcial!=null&&i===h.length);
+    s+='<rect x="'+x+'" y="'+(H-pad-alt)+'" width="'+bw+'" height="'+Math.max(2,alt)+
+       '" rx="4" fill="'+(ehP?'#9CC3EC':cor)+'"></rect>';
+    s+='<text x="'+(x+bw/2)+'" y="'+(H-pad+13)+'" font-size="10" fill="#64748B" text-anchor="middle">'+
+       (ehP?'Dez*':MESES[i])+'</text>';
+  });
+  s+='</svg></div>';
+  var ult=h[h.length-1],ant=h[h.length-2];
+  var va=ant?((ult-ant)/ant*100):0;
+  var med=h.reduce(function(a,b){return a+b;},0)/h.length;
+  s+='<div class="ctx" style="margin-top:6px;color:var(--suave);font-size:13px">'+
+     'Novembro '+f(ult)+' · '+(va>=0?'<span style="color:var(--verde);font-weight:700">+'+pct(va)+'</span>':
+     '<span style="color:var(--vermelho);font-weight:700">'+pct(va)+'</span>')+' contra outubro · '+
+     'melhor mês '+f(Math.max.apply(null,h))+' · média do ano '+f(med)+'</div>';
+  return s;
+}
+function telaHist(){
+  var t=totais(),f=t.f;
+  var parc={0:f.medC||null,1:null,2:(f.novMed+f.novOdo)||null,3:f.odoV||null};
+  var h='<div class="secao"><h2>Histórico da unidade</h2>'+
+    '<p class="sub">Francisco Beltrão em 2026, de janeiro a novembro, nos quatro indicadores que '+
+    'mais explicam o resultado. A barra clara é o que já foi lançado em dezembro.</p>';
+  ['Medicina','Odontologia'].forEach(function(area){
+    h+='<h3 style="margin:16px 0 8px;color:var(--rosa-escuro)">'+area+'</h3><div class="grid g2">';
+    HIST.forEach(function(x,i){
+      if(x.area!==area) return;
+      var f2=x.fmt==='r'?brl:inte;
+      h+='<div class="card"><div style="display:flex;justify-content:space-between;'+
+        'align-items:baseline;gap:10px;flex-wrap:wrap"><h3>'+esc(x.ind)+'</h3>'+
+        '<span class="pill p-rosa">jan a nov</span></div>'+
+        '<p class="nota" style="margin:4px 0 2px">'+esc(x.nota)+'</p>'+
+        colunas(x.serie,x.fmt,x.cor,parc[i])+'</div>';
+    });
+    h+='</div>';
+  });
+  h+='<p class="nota" style="margin-top:12px">Fonte: Acompanhamento Mensal do Grupo DOP, de '+
+     'janeiro a novembro de 2026. * Dezembro é parcial e vem dos lançamentos feitos neste painel; '+
+     'o faturamento de exames da medicina ainda não é lançado aqui, por isso a coluna de '+
+     'dezembro não aparece nesse gráfico.</p>';
+  return h+'</div>';
+}
+
+function uteisDe(m){
+  var f=(S.cfg[m]||{}).folgas||[];
+  return uteisPadrao(m).filter(function(d){return f.indexOf(d)<0;});
+}
+function mesesComDados(){
+  var o={};
+  Object.keys(S.dias).forEach(function(d){o[d.slice(0,7)]=1;});
+  Object.keys(S.chk).forEach(function(d){o[d.slice(0,7)]=1;});
+  Object.keys(S.acoes).forEach(function(k){var a=S.acoes[k];if(a.mes)o[a.mes]=1;});
+  Object.keys(S.aval).forEach(function(m){o[m]=1;});
+  o[mes]=1;
+  return Object.keys(o).sort();
+}
+function nomeMes(m){
+  var a=m.split('-');
+  return new Date(+a[0],+a[1]-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+}
+function resumoMes(m){
+  var u=uteisDe(m);
+  // O checklist só pode ser cobrado nos dias úteis que já passaram.
+  var uDec=u.filter(function(d){return d<=hojeISO();});
+  var r={mes:m,uteis:u.length,dec:uDec.length,chk:0,chkMax:uDec.length*CHECK.length,
+    acCri:0,acCon:0,acPrazo:0,acAtraso:0,medC:0,odoV:0,nov:0,aval:null,avalResp:0};
+  u.forEach(function(d){
+    r.chk+=((S.chk[d]||{}).itens||[]).length;
+    var x=S.dias[d]||{};
+    r.medC+=num(x.medC); r.odoV+=num(x.odoV); r.nov+=num(x.novMed)+num(x.novOdo);
+  });
+  Object.keys(S.acoes).forEach(function(k){
+    var a=S.acoes[k], mm=a.mes||(a.criadoEm||'').slice(0,7);
+    if(mm!==m) return;
+    r.acCri++;
+    if(a.status==='Concluída'){ r.acCon++;
+      if(a.prazo&&a.concluidoEm&&a.concluidoEm<=a.prazo) r.acPrazo++;
+    } else if(a.prazo&&a.prazo<hojeISO()) r.acAtraso++;
+  });
+  var av=S.aval[m];
+  if(av){ var sm=0,rp=0;
+    CRIT.forEach(function(c,i){var v=av.notas[i];if(v!=null&&v!==''){sm+=num(v);rp++;}});
+    if(rp){ r.aval=sm; r.avalResp=rp; }
+  }
+  return r;
+}
+function telaSup(){
+  var ms=mesesComDados().map(resumoMes);
+  var h='<div class="secao"><h2>Evolução da supervisão</h2>'+
+    '<p class="sub">O que ficou registrado mês a mês: rotina executada, ações criadas e '+
+    'cumpridas, avaliação da coordenação e o resultado que veio junto. Tudo fica salvo — '+
+    'nada depende de lembrar depois.</p>';
+  var ult=ms[ms.length-1];
+  h+='<div class="grid g4" style="margin-bottom:14px">'+
+     kpi('Checklist do mês',pct(ult.chkMax?ult.chk/ult.chkMax*100:0),
+         ult.chk+' de '+ult.chkMax+' rotinas possíveis até hoje')+
+     kpi('Ações criadas',String(ult.acCri),ult.acCon+' concluídas')+
+     kpi('Concluídas no prazo',String(ult.acPrazo),
+         ult.acAtraso?(ult.acAtraso+' em atraso agora'):'Nenhuma em atraso',
+         ult.acAtraso?'cr':(ult.acCon?'ok':''))+
+     kpi('Avaliação da coordenação',ult.aval!=null?(ult.aval+' de '+(CRIT.length*2)):'—',
+         ult.aval!=null?(ult.avalResp+' de '+CRIT.length+' perguntas'):'Ainda não preenchida')+
+     '</div>';
+  h+='<div class="card rolagem"><table><thead><tr><th>Mês</th>'+
+     '<th class="num">Dias úteis</th><th class="num">Checklist</th><th></th>'+
+     '<th class="num">Ações criadas</th><th class="num">Concluídas</th><th class="num">No prazo</th>'+
+     '<th class="num">Em atraso</th><th class="num">Avaliação</th>'+
+     '<th class="num">Consultas med.</th><th class="num">Efetivação odo.</th></tr></thead><tbody>';
+  ms.forEach(function(r){
+    var p=r.chkMax?r.chk/r.chkMax*100:0;
+    var cl=p>=80?'p-verde':p>=50?'p-ambar':p>0?'p-vermelho':'p-rosa';
+    h+='<tr><td><strong>'+esc(nomeMes(r.mes))+'</strong></td>'+
+      '<td class="num">'+r.dec+' de '+r.uteis+'</td>'+
+      '<td class="num">'+r.chk+' de '+r.chkMax+'</td>'+
+      '<td><span class="pill '+cl+'">'+pct(p)+'</span></td>'+
+      '<td class="num">'+r.acCri+'</td><td class="num">'+r.acCon+'</td>'+
+      '<td class="num">'+r.acPrazo+'</td>'+
+      '<td class="num">'+(r.acAtraso?'<span style="color:var(--vermelho);font-weight:700">'+r.acAtraso+'</span>':'0')+'</td>'+
+      '<td class="num">'+(r.aval!=null?(r.aval+'/'+(CRIT.length*2)):'—')+'</td>'+
+      '<td class="num">'+inte(r.medC)+'</td><td class="num">'+brl(r.odoV)+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="secao"><h3>Como ler esta tela</h3><div class="grid g3" style="margin-top:10px">'+
+     '<div class="card"><h3>Rotina</h3><p class="nota" style="margin-top:6px">A coluna de '+
+     'checklist mostra quantas das dez rotinas diárias foram marcadas nos dias úteis já '+
+     'decorridos. Acima de 80% é rotina estabelecida; abaixo de 50% a rotina não está acontecendo.</p></div>'+
+     '<div class="card"><h3>Entrega</h3><p class="nota" style="margin-top:6px">Ação criada mostra '+
+     'iniciativa. Concluída no prazo mostra entrega. Uma supervisão que cria muito e conclui '+
+     'pouco tem problema de execução, não de diagnóstico.</p></div>'+
+     '<div class="card"><h3>Resultado</h3><p class="nota" style="margin-top:6px">As duas últimas '+
+     'colunas são o resultado que veio junto. Rotina e entrega subindo sem resultado pede uma '+
+     'conversa sobre o que está sendo feito, não sobre quanto.</p></div></div></div>';
+  return h+'</div>';
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  var sel=document.getElementById('selMes');
+  if(sel&&!sel.options.length){
+    var hoje=new Date(),ops='';
+    for(var i=-6;i<=6;i++){
+      var d=new Date(hoje.getFullYear(),hoje.getMonth()+i,1);
+      var v=d.getFullYear()+'-'+p2(d.getMonth()+1);
+      ops+='<option value="'+v+'">'+d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'</option>';
+    }
+    sel.innerHTML=ops; sel.value=mes;
+  }
+  document.getElementById('nav').innerHTML=TELAS.map(function(t){
+    return '<button data-ac="tela" data-t="'+t[0]+'" aria-current="'+(tela===t[0])+'">'+t[1]+'</button>';
+  }).join('');
+  var f={visao:telaVisao,dia:telaDia,check:telaCheck,cal:telaCal,acoes:telaAcoes,
+         qual:telaQual,coord:telaCoord,evol:telaEvol,sup:telaSup,hist:telaHist,
+         metas:telaMetas}[tela]||telaVisao;
+  document.getElementById('tela').innerHTML=f();
+  document.getElementById('subTopo').textContent=cfg().unidade+' · painel de comando da unidade';
+  var r=document.getElementById('rodape');
+  r.textContent = !pronto ? 'Carregando os dados…'
+    : (API ? 'Dados no servidor do Grupo DOP. Tudo o que você digita fica salvo e aparece para quem mais abrir o painel.'
+    : (db ? (podeEscrever?'Dados compartilhados entre quem abre este painel. Tudo o que você digita é salvo automaticamente.'
+                        :'Você está vendo este painel em modo leitura. Peça acesso de edição para lançar números.')
+          : 'Os dados estão salvos apenas neste navegador.'));
+}
+
+/* ---------------- eventos ---------------- */
+document.addEventListener('change',function(e){
+  var el=e.target, ac=el.getAttribute('data-ac');
+  if(el.id==='selMes'){mes=el.value;S.diaSel=null;S.chkSel=null;render();return;}
+  if(el.id==='dData'){S.diaSel=el.value;render();return;}
+  if(el.id==='cData'){S.chkSel=el.value;render();return;}
+  if(ac==='chk'){
+    var d=el.getAttribute('data-d'),i=+el.getAttribute('data-i');
+    var it=((S.chk[d]||{}).itens||[]).slice();
+    var k=it.indexOf(i);
+    if(el.checked){if(k<0)it.push(i);} else if(k>=0) it.splice(k,1);
+    it.sort(function(a,b){return a-b;});
+    salvarChk(d,it); render(); return;
+  }
+  if(ac==='acSt'||ac==='acAlc'){
+    var a=S.acoes[el.getAttribute('data-id')]; if(!a) return;
+    if(ac==='acSt'){
+      a.status=el.value;
+      if(el.value==='Concluída'){ if(!a.concluidoEm) a.concluidoEm=hojeISO(); }
+      else a.concluidoEm='';
+    } else a.alcancado=el.value;
+    salvarAcao(a); render(); return;
+  }
+  if(ac&&ac.indexOf('q')===0&&ac.length>1){
+    var id=el.getAttribute('data-id');
+    var q=S.qual[id]||{id:id,tema:QUAL.filter(function(t){return chave(t)===id;})[0]||id,
+      nota:'',obs:'',resp:'',prazo:'',evid:''};
+    var mapa={qNota:'nota',qResp:'resp',qPrazo:'prazo',qEvid:'evid',qObs:'obs'};
+    if(mapa[ac]){q[mapa[ac]]=el.value; salvarQual(q); render();}
+    return;
+  }
+  if(ac==='avNota'){aval().notas[+el.getAttribute('data-i')]=el.value;salvarAval();render();return;}
+  if(ac==='avPos'){aval().pos=el.value;salvarAval();return;}
+  if(ac==='avOpo'){aval().opo=el.value;salvarAval();return;}
+  if(ac==='avPlano'){aval().plano=el.value;salvarAval();return;}
+  if(el.id==='cNome'){aval().nome=el.value;salvarAval();return;}
+});
+
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-ac]'); if(!el) return;
+  var ac=el.getAttribute('data-ac');
+  if(ac==='tela'){tela=el.getAttribute('data-t');window.scrollTo(0,0);render();return;}
+  if(ac==='toggleUtil'){
+    e.stopPropagation();
+    var d=el.getAttribute('data-d'),c=cfg(),f=(c.folgas||[]).slice(),k=f.indexOf(d);
+    if(k>=0) f.splice(k,1); else f.push(d);
+    c.folgas=f; c.diasUteis=uteisPadrao(mes).filter(function(x){return f.indexOf(x)<0;}).length;
+    salvarCfg(); render(); return;
+  }
+  if(ac==='dia'){var dd=el.getAttribute('data-d');
+    if(!ehUtil(dd)) return;
+    S.diaSel=dd;tela='dia';window.scrollTo(0,0);render();return;}
+  if(ac==='editar'){S.diaSel=el.getAttribute('data-d');window.scrollTo(0,0);render();return;}
+  if(ac==='irHoje'){S.diaSel=hojeISO();mes=hojeISO().slice(0,7);
+    var s=document.getElementById('selMes'); if(s) s.value=mes; render();return;}
+  if(ac==='salvarDia'){
+    var d2=document.getElementById('dData').value;
+    salvarDia({data:d2,
+      medAg:document.getElementById('dMedAg').value,
+      medC:document.getElementById('dMedC').value,medV:document.getElementById('dMedV').value,
+      odoAg:document.getElementById('dOdoAg').value,
+      odoC:document.getElementById('dOdoC').value,odoV:document.getElementById('dOdoV').value,
+      odoOrc:document.getElementById('dOdoOrc').value,
+      novMed:document.getElementById('dNovMed').value,novOdo:document.getElementById('dNovOdo').value,
+      acao:document.getElementById('dAcao').value,feita:document.getElementById('dFeita').value,
+      status:document.getElementById('dStatus').value});
+    S.diaSel=d2; render(); return;
+  }
+  if(ac==='salvarMetas'){
+    var c2=cfg();
+    c2.unidade=document.getElementById('mUnidade').value||'Francisco Beltrão';
+    c2.metas={medC:num(document.getElementById('mMedC').value),medV:num(document.getElementById('mMedV').value),
+      odoC:num(document.getElementById('mOdoC').value),odoV:num(document.getElementById('mOdoV').value),
+      novMed:num(document.getElementById('mNovMed').value),novOdo:num(document.getElementById('mNovOdo').value)};
+    c2.diasUteis=uteis().length;
+    salvarCfg(); tela='visao'; window.scrollTo(0,0); render(); return;
+  }
+  if(ac==='novaAcao'){
+    var pr=document.getElementById('aProb').value.trim();
+    if(!pr){document.getElementById('aProb').focus();return;}
+    salvarAcao({id:'a'+Date.now()+Math.floor(Math.random()*999),problema:pr,
+      causa:document.getElementById('aCausa').value,acao:document.getElementById('aAcao').value,
+      resp:document.getElementById('aResp').value,prazo:document.getElementById('aPrazo').value,
+      esperado:document.getElementById('aEsp').value,alcancado:'',status:'Pendente',mes:mes,
+      criadoEm:hojeISO(),concluidoEm:''});
+    render(); return;
+  }
+  if(ac==='delAcao'){apagarAcao(el.getAttribute('data-id'));render();return;}
+  if(ac==='exportar'){exportar();return;}
+});
+
+/* ---------------- exportar ---------------- */
+function exportar(){
+  var nota=document.getElementById('notaExp');
+  var t=totais(),u=uteis(),c=cfg();
+  var L=[];
+  function lin(){L.push(Array.prototype.slice.call(arguments).map(function(v){
+    v=String(v==null?'':v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(';'));}
+  lin('APP Diego — Gestão e Virada Beltrão');
+  lin('Unidade',c.unidade);lin('Mês',mes);lin('Dias úteis',t.nu);lin('Decorridos',t.dec);lin('Restantes',t.rest);
+  lin('');
+  lin('Indicador','Meta','Realizado','% da meta','Esperado até hoje','Diferença','Ritmo necessário/dia','Projeção');
+  [['Consultas medicina',t.medC],['Vendas medicina',t.medV],
+   ['Consultas odontologia',t.odoC],['Vendas odontologia',t.odoV],
+   ['Pacientes novos medicina',t.novMed],['Pacientes novos odontologia',t.novOdo]].forEach(function(x){
+    var b=x[1];
+    lin(x[0],Math.round(b.meta),Math.round(b.real),pct(b.atingido),Math.round(b.esperado),
+        Math.round(b.dif),Math.round(b.ritmo),Math.round(b.proj));
+  });
+  lin('');
+  lin('Dia','Dia da semana','Agend. medicina','Cons. medicina','Vendas medicina',
+      'Agend. odontologia','Cons. odontologia','Orçado odontologia','Vendas odontologia',
+      'Novos medicina','Novos odontologia','Ação prevista','Ação executada','Status','Checklist');
+  u.forEach(function(d){
+    var x=S.dias[d]||{},ck=((S.chk[d]||{}).itens||[]).length;
+    lin(d.split('-').reverse().join('/'),DOW[dow(d)],Math.round(num(x.medAg)),Math.round(num(x.medC)),
+        Math.round(num(x.medV)),Math.round(num(x.odoAg)),Math.round(num(x.odoC)),
+        Math.round(num(x.odoOrc)),Math.round(num(x.odoV)),
+        Math.round(num(x.novMed)),Math.round(num(x.novOdo)),
+        x.acao||'',x.feita||'',x.status||'',ck+'/'+CHECK.length);
+  });
+  lin('');
+  lin('Diagnóstico');
+  diagnosticos().forEach(function(d){lin(d.h,d.p);});
+  var csv='﻿'+L.join('\r\n');
+  if(!downloads){ if(nota) nota.textContent='A exportação não está disponível nesta visualização. Os dados continuam salvos no painel.'; return; }
+  downloads.save({filename:'APP_Diego_Beltrao_'+mes+'.csv',data:csv}).then(function(){
+    if(nota) nota.textContent='Relatório salvo.';
+  }).catch(function(err){
+    if(!nota) return;
+    nota.textContent = err&&err.code==='declined' ? 'Exportação cancelada.'
+      : 'Não foi possível salvar o arquivo agora. Tente de novo em instantes.';
+  });
+}
+
+/* ---------------- carga ---------------- */
+var cache=lsLer();
+if(cache){ ['cfg','dias','chk','acoes','qual','aval'].forEach(function(k){ if(cache[k]) S[k]=cache[k]; }); }
+render();
+
+function ligarAPI(){
+  return fetch('api/estado',{headers:{'Accept':'application/json'}}).then(function(r){
+    if(!r.ok) throw 0; return r.json();
+  }).then(function(j){
+    ['cfg','dias','chk','acoes','qual','aval'].forEach(function(k){ if(j[k]) S[k]=j[k]; });
+    API={
+      salvar:function(col,id,o){
+        fetch('api/doc/'+encodeURIComponent(col)+'/'+encodeURIComponent(id),
+          {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)})
+          .catch(function(){});
+      },
+      apagar:function(col,id){
+        fetch('api/doc/'+encodeURIComponent(col)+'/'+encodeURIComponent(id),{method:'DELETE'})
+          .catch(function(){});
+      }
+    };
+    setInterval(function(){
+      if(document.hidden) return;
+      fetch('api/estado').then(function(r){return r.ok?r.json():null;}).then(function(j){
+        if(!j) return;
+        var mudou=JSON.stringify([j.cfg,j.dias,j.chk,j.acoes,j.qual,j.aval])!==
+                  JSON.stringify([S.cfg,S.dias,S.chk,S.acoes,S.qual,S.aval]);
+        if(!mudou) return;
+        ['cfg','dias','chk','acoes','qual','aval'].forEach(function(k){ S[k]=j[k]||{}; });
+        lsGravar(); render();
+      }).catch(function(){});
+    },20000);
+    return true;
+  });
+}
+
+(function(){
+  var t=setTimeout(function(){ if(!pronto){pronto=true;render();} },10000);
+  ligarAPI().then(function(){
+    clearTimeout(t); pronto=true; render();
+  }).catch(function(){ ligarClaude(t); });
+})();
+
+function ligarClaude(t){
+  Promise.resolve(window.claude&&window.claude.use?window.claude.use('db'):null).then(function(d){
+    db=d||null;
+    return Promise.resolve(window.claude&&window.claude.use?window.claude.use('user'):null);
+  }).then(function(u){
+    if(u&&u.can) return u.can('data.write');
+    return null;
+  }).then(function(w){
+    if(w===false) podeEscrever=false;
+    if(!db){clearTimeout(t);pronto=true;render();return;}
+    function ouvirDoc(path,fn){
+      try{ subs.push(db.doc(path).onSnapshot(function(s){
+        if(s.exists) fn(s.data());
+        clearTimeout(t); pronto=true; render();
+      },function(){clearTimeout(t);pronto=true;render();})); }catch(e){}
+    }
+    function ouvirCol(path,fn){
+      try{ subs.push(db.collection(path).onSnapshot(function(s){
+        var o={}; s.docs.forEach(function(d){o[d.id]=d.data();});
+        fn(o); clearTimeout(t); pronto=true; render();
+      },function(){clearTimeout(t);pronto=true;render();})); }catch(e){}
+    }
+    ouvirCol('cfg',function(o){S.cfg=o;});
+    ouvirCol('dias',function(o){S.dias=o;});
+    ouvirCol('chk',function(o){S.chk=o;});
+    ouvirCol('acoes',function(o){S.acoes=o;});
+    ouvirCol('qual',function(o){S.qual=o;});
+    ouvirCol('aval',function(o){S.aval=o;});
+  }).catch(function(){clearTimeout(t);pronto=true;render();});
+  Promise.resolve(window.claude&&window.claude.use?window.claude.use('downloads'):null)
+    .then(function(d){downloads=d||null;}).catch(function(){});
+}
+
+})();
+</script>
+
+</body>
+</html>

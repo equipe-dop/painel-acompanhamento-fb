@@ -1,0 +1,99 @@
+{
+ "cfg": {
+  "2026-12": {
+   "diasUteis": 23,
+   "folgas": [],
+   "mes": "2026-12",
+   "metas": {
+    "medC": 700,
+    "medV": 45000,
+    "novMed": 0,
+    "novOdo": 150,
+    "odoC": 0,
+    "odoV": 100000
+   },
+   "unidade": "Francisco Beltrão"
+  }
+ },
+ "dias": {
+  "2026-12-01": {
+   "acao": "",
+   "data": "2026-12-01",
+   "feita": "",
+   "medAg": 23,
+   "medC": 16,
+   "medV": 1870,
+   "novMed": "",
+   "novOdo": 6,
+   "odoAg": 23,
+   "odoC": 17,
+   "odoOrc": 5816.21,
+   "odoV": 397.47,
+   "status": "Pendente"
+  },
+  "2026-12-02": {
+   "acao": "",
+   "data": "2026-12-02",
+   "feita": "",
+   "medAg": 59,
+   "medC": 37,
+   "medV": 4666.5,
+   "novMed": "",
+   "novOdo": 5,
+   "odoAg": 39,
+   "odoC": 19,
+   "odoOrc": 22813.01,
+   "odoV": 3103.92,
+   "status": "Pendente"
+  },
+  "2026-12-03": {
+   "acao": "",
+   "data": "2026-12-03",
+   "feita": "",
+   "medAg": 7,
+   "medC": 6,
+   "medV": 534,
+   "novMed": "",
+   "novOdo": 6,
+   "odoAg": 23,
+   "odoC": 12,
+   "odoOrc": 6012.32,
+   "odoV": 3317.85,
+   "status": "Pendente"
+  },
+  "2026-12-04": {
+   "acao": "",
+   "data": "2026-12-04",
+   "feita": "",
+   "medAg": 22,
+   "medC": "",
+   "medV": "",
+   "novMed": "",
+   "novOdo": 5,
+   "odoAg": 21,
+   "odoC": 13,
+   "odoOrc": 10251.68,
+   "odoV": 1324.17,
+   "status": "Pendente"
+  },
+  "2026-12-05": {
+   "acao": "",
+   "data": "2026-12-05",
+   "feita": "",
+   "medAg": 31,
+   "medC": "",
+   "medV": "",
+   "novMed": "",
+   "novOdo": 0,
+   "odoAg": 15,
+   "odoC": 10,
+   "odoOrc": 0,
+   "odoV": 0,
+   "status": "Pendente"
+  }
+ },
+ "chk": {},
+ "acoes": {},
+ "qual": {},
+ "aval": {}
+}

@@ -1,0 +1,46 @@
+services:
+  acompanhamento-beltrao:
+    build: .
+    container_name: acompanhamento-beltrao
+    restart: unless-stopped
+
+    # Sem "ports:". Quem expõe o sistema para a internet é o Traefik,
+    # como em todos os outros sistemas do Grupo DOP.
+
+    environment:
+      - PAINEL_DADOS=/code/data
+      # Proteção opcional por usuário e senha. Deixe as duas linhas abaixo
+      # comentadas para o painel abrir direto. Se descomentar, o navegador
+      # pede usuário e senha na primeira vez.
+      # - PAINEL_USUARIO=dop
+      # - PAINEL_SENHA=troque-esta-senha
+
+    volumes:
+      # Aqui ficam painel.json (os dados) e historico.jsonl (o log de alterações).
+      # É o que mantém tudo salvo quando a imagem é reconstruída.
+      - beltrao_data:/code/data
+
+    networks:
+      - root_default
+
+    labels:
+      - "traefik.enable=true"
+      # ↓↓↓ ÚNICA LINHA QUE PRECISA SER CONFERIDA ANTES DE SUBIR: o domínio.
+      - "traefik.http.routers.beltrao.rule=Host(`beltrao.grupodop.com`)"
+      - "traefik.http.routers.beltrao.entrypoints=web"
+      - "traefik.http.routers.beltrao.middlewares=redirect-to-https"
+      - "traefik.http.routers.beltrao-secure.rule=Host(`beltrao.grupodop.com`)"
+      - "traefik.http.routers.beltrao-secure.entrypoints=websecure"
+      - "traefik.http.routers.beltrao-secure.tls=true"
+      - "traefik.http.routers.beltrao-secure.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.beltrao-secure.service=beltrao"
+      # A porta abaixo é a porta interna do contêiner (a mesma do Dockerfile).
+      - "traefik.http.services.beltrao.loadbalancer.server.port=8040"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+
+volumes:
+  beltrao_data:
+
+networks:
+  root_default:
+    external: true
